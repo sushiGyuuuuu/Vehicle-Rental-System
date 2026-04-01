@@ -1,0 +1,52 @@
+CREATE TABLE IF NOT EXISTS cars (
+                car_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                make TEXT NOT NULL,
+                model TEXT NOT NULL,
+                year INTEGER NOT NULL,
+                color TEXT NOT NULL,
+                daily_rate REAL NOT NULL,
+                horsepower INTEGER NOT NULL,
+                acceleration REAL NOT NULL,
+                top_speed INTEGER NOT NULL,
+                status TEXT DEFAULT 'Available',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+
+CREATE TABLE IF NOT EXISTS customers (
+                customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                phone TEXT NOT NULL,
+                license_number TEXT UNIQUE NOT NULL,
+                membership_level TEXT DEFAULT 'Standard',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+
+CREATE TABLE IF NOT EXISTS rentals (
+                rental_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                car_id INTEGER NOT NULL,
+                customer_id INTEGER NOT NULL,
+                rental_date TIMESTAMP NOT NULL,
+                return_date TIMESTAMP NOT NULL,
+                actual_return_date TIMESTAMP,
+                total_cost REAL NOT NULL,
+                status TEXT DEFAULT 'Active',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (car_id) REFERENCES cars (car_id),
+                FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
+            );
+
+INSERT INTO cars (make, model, year, color, daily_rate, horsepower, acceleration, top_speed, status) VALUES
+		('Ferrari', '488 GTB', 2022, 'Rosso Corsa', 54000.00, 661, 3.0, 205, 'Available'),
+                ('Lamborghini', 'Huracan EVO', 2023, 'Arancio Borealis', 59000.00, 631, 2.9, 202, 'Available'),
+                ('Porsche', '911 Turbo S', 2023, 'Guards Red', 45000.00, 640, 2.7, 205, 'Available'),
+                ('McLaren', '720S', 2022, 'Papaya Orange', 64900.00, 710, 2.9, 212, 'Available'),
+                ('Aston Martin', 'DBS Superleggera', 2023, 'Quantum Silver', 47400.00, 715, 3.4, 211, 'Available'),
+                ('Chevrolet', 'Corvette Stingray', 2023, 'Torch Red', 17700.00, 495, 2.9, 194, 'Available'),
+                ('Nissan', 'GT-R Nismo', 2022, 'Pearl White', 23700.00, 600, 2.7, 196, 'Available'),
+                ('Audi', 'R8 V10', 2023, 'Daytona Gray', 35500.00, 562, 3.1, 205, 'Available'),
+                ('BMW', 'M8 Competition', 2023, 'Black Sapphire', 29600.00, 617, 3.2, 190, 'Available'),
+                ('Mercedes', 'AMG GT R', 2022, 'Green Hell', 32600.00, 577, 3.6, 198, 'Available'),
+                ('Ferrari', 'F8 Tributo', 2023, 'Yellow', 56000.00, 710, 2.9, 212, 'Available'),
+                ('Lamborghini', 'Aventador', 2022, 'Black', 71100.00, 770, 2.9, 217, 'Available'),
+                ('Porsche', 'Taycan Turbo S', 2023, 'White', 35500.00, 750, 2.6, 161, 'Available');
